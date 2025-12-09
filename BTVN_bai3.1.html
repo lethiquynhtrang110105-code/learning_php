@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Validate Login</title>
+    <style>
+        #message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Form Đăng Nhập</h2>
+
+    <input type="text" id="username" placeholder="Username"><br><br>
+    <input type="password" id="password" placeholder="Password"><br><br>
+    <button onclick="validateLogin()">Đăng nhập</button>
+
+    <div id="message"></div>
+
+    <script>
+        function validateLogin() {
+            let user = document.getElementById("username").value.trim();
+            let pass = document.getElementById("password").value.trim();
+            let msg = document.getElementById("message");
+
+            if (user === "" || pass === "") {
+                msg.innerHTML = "Vui lòng nhập đầy đủ username và password!";
+                msg.style.color = "red";
+            } else {
+                msg.innerHTML = "Đăng nhập thành công!";
+                msg.style.color = "green";
+            }
+        }
+    </script>
+
+</body>
+</html>
