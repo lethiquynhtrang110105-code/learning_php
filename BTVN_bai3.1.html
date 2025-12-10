@@ -1,40 +1,123 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <title>Validate Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
     <style>
-        #message {
-            margin-top: 10px;
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
             font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: rgb(178, 63, 148);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .error {
+            background-color: #ffe6e6;
+            color: red;
+            border: 1px solid red;
+        }
+
+        .success {
+            background-color: #fae6ff;
+            color: rgb(177, 72, 128);
+            border: 1px solid rgb(177, 72, 128);
         }
     </style>
 </head>
+
 <body>
+    <h1>Đăng nhập</h1>
 
-    <h2>Form Đăng Nhập</h2>
+    <div id="message" class="message"></div>
 
-    <input type="text" id="username" placeholder="Username"><br><br>
-    <input type="password" id="password" placeholder="Password"><br><br>
-    <button onclick="validateLogin()">Đăng nhập</button>
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="Nhập username">
+        </div>
 
-    <div id="message"></div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Nhập password">
+        </div>
+
+        <button type="submit">Đăng nhập</button>
+    </form>
 
     <script>
-        function validateLogin() {
-            let user = document.getElementById("username").value.trim();
-            let pass = document.getElementById("password").value.trim();
-            let msg = document.getElementById("message");
-
-            if (user === "" || pass === "") {
-                msg.innerHTML = "Vui lòng nhập đầy đủ username và password!";
-                msg.style.color = "red";
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var username = document.getElementById('username').value.trim();
+            var password = document.getElementById('password').value.trim();
+            var messageDiv = document.getElementById('message');
+            
+            messageDiv.style.display = 'block';
+            
+            if (username === '' && password === '') {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = 'Vui lòng nhập username và password!';
+            } else if (username === '') {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = 'Vui lòng nhập username!';
+            } else if (password === '') {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = 'Vui lòng nhập password!';
             } else {
-                msg.innerHTML = "Đăng nhập thành công!";
-                msg.style.color = "green";
+                messageDiv.className = 'message success';
+                messageDiv.textContent = 'Validate thành công! Chào mừng ' + username;
             }
-        }
+        });
     </script>
-
 </body>
+
 </html>
